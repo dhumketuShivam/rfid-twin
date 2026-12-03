@@ -15,6 +15,7 @@ A physics-based digital twin of RFID/NFC systems with AI-powered attack detectio
 ![Tag voltage vs distance](docs/tag_voltage.png)
 ![Read probability](docs/read_probability.png)
 ![Anti-collision efficiency](docs/anticollision_efficiency.png)
+![Attack scenarios](docs/attack_scenarios.png)
 
 ## Run it
 ```
@@ -29,7 +30,7 @@ python experiment.py
 - [x] NFC physics model and tests
 - [x] Probabilistic read model
 - [x] Multi-tag anti-collision
-- [ ] Attack simulator (relay, replay, skimming)
+- [x] Attack simulator (relay, replay, skimming)
 - [ ] ML attack detection
 - [ ] FastAPI backend with live event stream
 - [ ] React dashboard
