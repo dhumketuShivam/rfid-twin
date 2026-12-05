@@ -35,3 +35,18 @@ python experiment.py
 - [ ] FastAPI backend with live event stream
 - [ ] React dashboard
 - [ ] Docker, CI, demo video
+
+## Attack simulation and detection
+Simulated sessions (6 reads each) for four scenarios: normal, relay, replay, skimming. This is a simplified threat model with assumed parameters, not measured data.
+
+![Attack scenarios](docs/attack_scenarios.png)
+
+| Model | Result |
+|---|---|
+| Random Forest (supervised) | ~99% accuracy; the only errors confuse normal and skimming at the edge of the range |
+| Isolation Forest (trained on normal sessions only) | F1 0.65 on raw features, 0.89 with log-scaled jitter features |
+
+![Confusion matrix](docs/confusion_matrix.png)
+![Anomaly detection](docs/anomaly_detection.png)
+
+**Limitations:** relay attacks are still only partly detected by the anomaly detector (about 54%), and the synthetic data is easier to separate than real traffic.

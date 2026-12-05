@@ -33,3 +33,20 @@ def test_anomaly_detector_returns_one_flag_per_session():
     X_train, X_test, y_train, _ = split_data()
     detector = train_anomaly_detector(X_train[y_train == "normal"])
     assert is_anomaly(detector, X_test).shape == (len(X_test),)
+
+def test_log_features_are_added():
+    from backend.ml.models import add_log_features
+    X_train, _, _, _ = split_data()
+    out = add_log_features(X_train)
+    assert {"log_std_rt", "log_std_v"} <= set(out.columns)
+    assert len(out) == len(X_train)
+
+
+def test_log_features_improve_attack_recall():
+    X_train, X_test, y_train, y_test = split_data()
+    is_attack = (y_test != "normal").to_numpy()
+    recalls = {}
+    for use_logs in (False, True):
+        det = train_anomaly_detector(X_train[y_train == "normal"], log_features=use_logs)
+        recalls[use_logs] = is_anomaly(det, X_test)[is_attack].mean()
+    assert recalls[True] > recalls[False]
