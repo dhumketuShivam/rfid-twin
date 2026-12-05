@@ -31,7 +31,7 @@ python experiment.py
 - [x] Probabilistic read model
 - [x] Multi-tag anti-collision
 - [x] Attack simulator (relay, replay, skimming)
-- [ ] ML attack detection
+- [x] ML attack detection
 - [ ] FastAPI backend with live event stream
 - [ ] React dashboard
 - [ ] Docker, CI, demo video
