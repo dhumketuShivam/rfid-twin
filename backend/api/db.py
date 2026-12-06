@@ -60,10 +60,16 @@ def list_sessions(path, limit=50):
 
 
 def stats_by_label(path):
-    """Per true scenario: how many sessions, how many were flagged as anomalies."""
+    """Per true scenario: how many sessions, and how many raised an alert.
+
+    A session raises an alert if the anomaly detector flags it OR the
+    classifier names it as something other than 'normal'.
+    """
     with closing(sqlite3.connect(path)) as conn:
         rows = conn.execute(
-            """SELECT true_label, COUNT(*), SUM(is_anomaly)
+            """SELECT true_label, COUNT(*),
+                      SUM(CASE WHEN is_anomaly = 1 OR predicted_label != 'normal'
+                               THEN 1 ELSE 0 END)
                FROM sessions GROUP BY true_label"""
         ).fetchall()
         return {label: {"sessions": n, "flagged": int(flagged or 0)}

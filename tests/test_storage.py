@@ -53,3 +53,18 @@ def test_list_sessions_respects_limit(tmp_path):
         features = sample("normal", rng)
         insert_session(path, features, detector.analyze(features), "normal")
     assert len(list_sessions(path, limit=2)) == 2
+
+
+def test_stats_count_an_alert_when_either_model_flags_it(tmp_path):
+    path = str(tmp_path / "test.db")
+    init_db(path)
+    features = {name: 1.0 for name in FEATURES}
+    quiet = {"predicted_label": "normal", "confidence": 0.9,
+             "is_anomaly": False, "anomaly_score": 0.4}
+    classifier_only = {**quiet, "predicted_label": "skimming"}
+    insert_session(path, features, quiet, "normal")
+    insert_session(path, features, classifier_only, "skimming")
+
+    stats = stats_by_label(path)
+    assert stats["normal"]["flagged"] == 0
+    assert stats["skimming"]["flagged"] == 1

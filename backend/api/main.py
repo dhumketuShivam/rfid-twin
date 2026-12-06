@@ -1,10 +1,11 @@
 import asyncio
 from contextlib import asynccontextmanager
 from typing import Literal
-from fastapi.responses import RedirectResponse
 
 import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 
 from backend.api.db import init_db, insert_session, list_sessions, stats_by_label
@@ -29,6 +30,14 @@ def create_app(db_path="data/rfid_twin.db", n_per_class=500):
 
     app = FastAPI(title="RFID-Twin API", lifespan=lifespan)
 
+    # Lets the React dev server (a different origin) call the REST endpoints.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
     def process(scenario):
         """Simulate one session, analyse it, store it, return the result."""
         row = make_session(scenario, app.state.rng)
@@ -40,15 +49,17 @@ def create_app(db_path="data/rfid_twin.db", n_per_class=500):
             "true_label": scenario,
             "features": features,
             "detection": detection,
+            # Alert if EITHER model flags the session.
+            "alert": detection["is_anomaly"] or detection["predicted_label"] != "normal",
         }
-
-    @app.get("/health")
-    async def health():
-        return {"status": "ok"}
 
     @app.get("/", include_in_schema=False)
     async def root():
         return RedirectResponse("/docs")
+
+    @app.get("/health")
+    async def health():
+        return {"status": "ok"}
 
     @app.post("/simulate")
     async def simulate(request: SimulateRequest):
