@@ -1,5 +1,7 @@
 # RFID-Twin
 
+![CI](https://github.com/dhumketuShivam/rfid-twin/actions/workflows/ci.yml/badge.svg)
+
 A physics-based digital twin of RFID/NFC systems with AI-powered attack detection. Everything is simulated, so no hardware is needed.
 
 ## What it does (so far)
