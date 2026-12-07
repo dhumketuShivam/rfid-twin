@@ -32,8 +32,8 @@ python experiment.py
 - [x] Multi-tag anti-collision
 - [x] Attack simulator (relay, replay, skimming)
 - [x] ML attack detection
-- [ ] FastAPI backend with live event stream
-- [ ] React dashboard
+- [x] FastAPI backend with live event stream
+- [x] React dashboard
 - [ ] Docker, CI, demo video
 
 ## Attack simulation and detection
@@ -50,3 +50,7 @@ Simulated sessions (6 reads each) for four scenarios: normal, relay, replay, ski
 ![Anomaly detection](docs/anomaly_detection.png)
 
 **Limitations:** relay attacks are still only partly detected by the anomaly detector (about 54%), and the synthetic data is easier to separate than real traffic.
+
+## React dashboard with live feed, stats and chart
+
+![Dashboard](docs/dashboard.png)
