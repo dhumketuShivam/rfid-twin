@@ -33,7 +33,10 @@ def create_app(db_path="data/rfid_twin.db", n_per_class=500):
     # Lets the React dev server (a different origin) call the REST endpoints.
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+                allow_origins=[
+            "http://localhost:5173", "http://127.0.0.1:5173",
+            "http://localhost:8080", "http://127.0.0.1:8080",
+        ],
         allow_methods=["*"],
         allow_headers=["*"],
     )

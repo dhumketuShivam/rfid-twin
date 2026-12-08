@@ -1,3 +1,5 @@
+import os
+
 import csv
 
 import numpy as np
@@ -62,6 +64,9 @@ def generate_dataset(n_per_class=500, seed=0):
 
 
 def save_csv(rows, path):
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
     with open(path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FEATURES + ["label"])
         writer.writeheader()

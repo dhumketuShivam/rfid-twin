@@ -1,0 +1,10 @@
+.venv/
+.git/
+.github/
+data/
+docs/
+frontend/
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
